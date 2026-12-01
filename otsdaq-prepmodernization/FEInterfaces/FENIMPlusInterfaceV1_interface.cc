@@ -301,10 +301,10 @@ void FENIMPlusInterfaceV1::configure(void)
 			             << std::dec << std::endl;
 			if(usingOptionalParams)
 			{
-				inputDelay = optionalLink.getNode("DelayInput" + channelName)
-				                 .getValue<unsigned int>();
-				inputWidth = optionalLink.getNode("WidthInput" + channelName)
-				                 .getValue<unsigned int>();
+				inputDelay   = optionalLink.getNode("DelayInput" + channelName)
+				                   .getValue<unsigned int>();
+				inputWidth   = optionalLink.getNode("WidthInput" + channelName)
+				                   .getValue<unsigned int>();
 				inputModMask = (0xFFFFFFFFFFFFFFFF >> (64 - inputWidth)) << inputDelay;
 
 				// selectRawInput = optionalLink.getNode("DoNotUseDelayAndWidthFor" +
@@ -598,7 +598,7 @@ void FENIMPlusInterfaceV1::configure(void)
 			                      .getValue<unsigned int>();
 			if(outputMuxSelect)
 				--outputMuxSelect;  // default is 0, the actual selection address for all
-				                    // other choices is 1 higher
+			                        // other choices is 1 higher
 
 			if(outputMuxSelect > 31)
 			{
@@ -723,14 +723,14 @@ void FENIMPlusInterfaceV1::configure(void)
 				    optionalLink.getNode("BurstDataMuxSelect").getValue<unsigned int>();
 				logicSampleDelay = optionalLink.getNode("BurstDataLogicSampleDelay")
 				                       .getValue<unsigned int>();
-				gateChannel = optionalLink.getNode("BurstDataGateInputChannel")
-				                  .getValue<unsigned int>();
+				gateChannel      = optionalLink.getNode("BurstDataGateInputChannel")
+				                       .getValue<unsigned int>();
 			}
 			else
 				outputMuxSelect = 0;
 
 			if(outputMuxSelect)  // if non-default, subtract 1 so choice 1 evaluates to 0,
-			                     // and so on..
+				                 // and so on..
 				--outputMuxSelect;
 
 			if(gateChannel >
@@ -1143,10 +1143,10 @@ bool FENIMPlusInterfaceV1::running(void)
 			unsigned int gateChannelVetoSel = 0;
 			if(usingOptionalParameters)
 			{
-				enable40MHzMask = optionalLink
-				                      .getNode("EnableClockMaskTriggerOutput" +
-				                               outChannelNames_[channelCount])
-				                      .getValue<bool>();
+				enable40MHzMask    = optionalLink
+				                         .getNode("EnableClockMaskTriggerOutput" +
+				                                  outChannelNames_[channelCount])
+				                         .getValue<bool>();
 				gateChannelVetoSel = optionalLink
 				                         .getNode("VetoSourceTriggerOutput" +
 				                                  outChannelNames_[channelCount])

@@ -374,10 +374,10 @@ void FENIMPlusInterface::configure(void)
 			             << std::dec << std::endl;
 			if(usingOptionalParameters)
 			{
-				inputDelay = optionalLink.getNode("DelayInput" + channelName)
-				                 .getValue<unsigned int>();
-				inputWidth = optionalLink.getNode("WidthInput" + channelName)
-				                 .getValue<unsigned int>();
+				inputDelay   = optionalLink.getNode("DelayInput" + channelName)
+				                   .getValue<unsigned int>();
+				inputWidth   = optionalLink.getNode("WidthInput" + channelName)
+				                   .getValue<unsigned int>();
 				inputModMask = (0xFFFFFFFFFFFFFFFF >> (64 - inputWidth)) << inputDelay;
 
 				// selectRawInput = optionalLink.getNode("DoNotUseDelayAndWidthFor" +
@@ -514,7 +514,7 @@ void FENIMPlusInterface::configure(void)
 			__CFG_COUT__ << "TriggerInput for " << channelName << " is "
 			             << outputChannelSourceSelect << std::endl;
 			if(outputChannelSourceSelect)  // if non-default, subtract 1 so choice 1
-			                               // evaluates to 0, and so on..
+				                           // evaluates to 0, and so on..
 				--outputChannelSourceSelect;
 
 			if(usingOptionalParameters)
@@ -679,7 +679,7 @@ void FENIMPlusInterface::configure(void)
 			                      .getValue<unsigned int>();
 			if(outputMuxSelect)
 				--outputMuxSelect;  // default is 0, the actual selection address for all
-				                    // other choices is 1 higher
+			                        // other choices is 1 higher
 
 			if(outputMuxSelect > 31)
 			{
@@ -805,14 +805,14 @@ void FENIMPlusInterface::configure(void)
 				    optionalLink.getNode("BurstDataMuxSelect").getValue<unsigned int>();
 				logicSampleDelay = optionalLink.getNode("BurstDataLogicSampleDelay")
 				                       .getValue<unsigned int>();
-				gateChannel = optionalLink.getNode("BurstDataGateInputChannel")
-				                  .getValue<unsigned int>();
+				gateChannel      = optionalLink.getNode("BurstDataGateInputChannel")
+				                       .getValue<unsigned int>();
 			}
 			else
 				outputMuxSelect = 0;
 
 			if(outputMuxSelect)  // if non-default, subtract 1 so choice 1 evaluates to 0,
-			                     // and so on..
+				                 // and so on..
 				--outputMuxSelect;
 
 			if(gateChannel >
